@@ -1,6 +1,8 @@
 # SacBee
 
-A local, responsive recreation of the supplied desktop capture of The Sacramento Bee’s NAMI Sacramento article. The desktop reference is 1512 CSS pixels wide. The article headline, captions, links, and visible story copy are HTML.
+A responsive prototype based on the supplied desktop capture of The Sacramento Bee’s NAMI Sacramento article. The desktop reference is 1512 CSS pixels wide. The article headline, captions, links, and visible story copy are HTML.
+
+[Open the live SacBee prototype](https://ecastillo-productdesigner.github.io/SacBee/)
 
 ## Local preview
 
@@ -10,7 +12,7 @@ The ads and video frames are still images from the supplied capture. Video links
 
 ## Source and build
 
-Edit the article under `site/`. Run `npm run check` to verify JavaScript syntax and local links and to build `dist/`. GitHub Pages is disabled.
+Edit the article under `site/`. Run `npm run check` to verify JavaScript syntax and local links and to build `dist/`. The GitHub Actions workflow runs these checks on pushes to `main` and publishes the checked build to GitHub Pages.
 
 Reference article by Graham Womack, with photographs by Renée C. Byer. Noto Sans and Noto Serif are packaged with their SIL Open Font License files in `site/assets/fonts/`.
 
