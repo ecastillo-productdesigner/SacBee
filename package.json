@@ -7,6 +7,6 @@
   "scripts": {
     "dev": "node scripts/preview.mjs",
     "build": "node scripts/build.mjs",
-    "check": "node --check site/article.js && node --check scripts/preview.mjs && node scripts/build.mjs"
+    "check": "node --check site/article.js && node --check site/listen.js && node --check site/conversation.js && node --check scripts/preview.mjs && node scripts/build.mjs"
   }
 }

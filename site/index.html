@@ -3,132 +3,590 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A SacBee article prototype featuring NAMI Sacramento and the Dream Big for Small Nonprofits campaign.">
-  <title>Helping the helpers | SacBee</title>
+  <meta name="description" content="The Sacramento Bee article prototype for Helping the helpers.">
+  <title>Helping the helpers | Sacramento Bee</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./article-layout.css">
   <script defer src="./article.js"></script>
+  <script defer src="./listen.js"></script>
+  <script defer src="./conversation.js"></script>
 </head>
-<body>
+<body class="sacbee-reference">
   <a class="skip-link" href="#story">Skip to the story</a>
-  <header class="site-header">
-    <div class="edition-bar">
-      <div class="wrap edition-inner">
-        <span>Sacramento, California</span>
-        <span>Article prototype</span>
+
+  <header class="reference-masthead" aria-label="The Sacramento Bee navigation">
+    <div class="reference-nav">
+      <div class="reference-nav-top">
+        <a class="edition-shortcut" href="https://www.sacbee.com/e-edition/today"><img src="./assets/edition-icon.png" width="19" height="22" alt=""> <span>Read today’s Edition</span></a>
+        <a class="bee-wordmark" href="https://www.sacbee.com/" aria-label="The Sacramento Bee homepage">
+          <img src="./assets/bee-wordmark.png" width="520" height="52" alt="The Sacramento Bee">
+        </a>
+        <div class="account-shortcuts">
+          <a href="https://www.sacbee.com/newsletters" aria-label="Newsletters"><img src="./assets/newsletter-icon.png" width="27" height="30" alt=""></a>
+          <a href="https://myaccount.sacbee.com/sac_sb/home" aria-label="Subscriber account"><img src="./assets/account-icon.png" width="22" height="30" alt=""></a>
+        </div>
+      </div>
+      <div class="reference-nav-bottom">
+        <details class="reference-menu">
+          <summary aria-label="Open menu"><img src="./assets/menu-icon.png" width="30" height="26" alt=""></summary>
+          <div class="reference-menu-panel">
+            <a href="https://www.sacbee.com/news/local/">Local news</a>
+            <a href="https://www.sacbee.com/news/politics-government/">Politics</a>
+            <a href="https://www.sacbee.com/food-drink/">Restaurants</a>
+            <a href="https://www.sacbee.com/e-edition/today">Read today’s Edition</a>
+            <a href="./design-system/index.html">Design system</a>
+            <button class="article-utility" id="save-story" type="button" aria-pressed="false"><span id="save-label">Save</span></button>
+          </div>
+        </details>
+        <nav class="reference-sections" aria-label="News sections">
+          <a href="https://www.sacbee.com/news/local/">News</a>
+          <a href="https://www.sacbee.com/news/politics-government/">Politics</a>
+          <a href="https://www.sacbee.com/food-drink/">Restaurants</a>
+          <a href="https://www.sacbee.com/opinion/">Opinion</a>
+          <a href="https://www.sacbee.com/entertainment/games-puzzles/">Games</a>
+          <a href="https://www.legacy.com/us/obituaries/sacbee/browse/">Obituaries</a>
+          <a href="https://classifieds.mcclatchy.com/marketplace/sacramento/">Classifieds</a>
+          <a href="https://www.sacbee.com/careers-education/">Careers</a>
+        </nav>
+        <span class="reference-weather" aria-label="Captured weather, 46 degrees Fahrenheit">46°F</span>
       </div>
     </div>
-    <div class="wrap masthead">
-      <a class="wordmark" href="./index.html" aria-label="SacBee article prototype">SacBee<span aria-hidden="true">.</span></a>
-      <nav class="primary-nav" aria-label="News sections">
-        <a class="active" href="https://www.sacbee.com/news/local/">Local</a>
-        <a href="https://www.sacbee.com/news/politics-government/">Politics</a>
-        <a href="https://www.sacbee.com/food-drink/">Food &amp; Drink</a>
-        <a href="https://www.sacbee.com/opinion/">Opinion</a>
-      </nav>
-      <a class="edition-link" href="https://www.sacbee.com/e-edition/today">Today’s edition <span aria-hidden="true">↗</span></a>
-      <details class="mobile-menu">
-        <summary>Sections</summary>
-        <nav aria-label="News sections">
-          <a href="https://www.sacbee.com/news/local/">Local</a>
-          <a href="https://www.sacbee.com/news/politics-government/">Politics</a>
-          <a href="https://www.sacbee.com/food-drink/">Food &amp; Drink</a>
-          <a href="https://www.sacbee.com/opinion/">Opinion</a>
-          <a href="https://www.sacbee.com/e-edition/today">Today’s edition</a>
-        </nav>
-      </details>
+    <div class="promotion-strip">
+      <img src="./assets/masthead-promo.png" width="1040" height="80" alt="Low desire? Women deserve real answers. Learn more.">
     </div>
   </header>
 
-  <main class="wrap story-layout" id="story">
+  <div class="ad-band ad-band-wide" aria-label="Advertisement">
+    <img src="./assets/clio-leaderboard.png" width="1940" height="500" alt="Clio. The authoritative AI for legal work." fetchpriority="high">
+  </div>
+
+  <main id="story">
     <article aria-labelledby="headline">
-      <header class="story-header">
-        <p class="kicker"><a href="https://www.sacbee.com/news/local/">Local</a><span aria-hidden="true"></span><a href="https://www.sacbee.com/news/local/article317963578.html">Dream Big</a></p>
-        <h1 id="headline">Helping the helpers</h1>
-        <p class="dek">How a Sacramento mental illness nonprofit assists loved ones</p>
-        <div class="story-meta">
-          <div>
-            <p>Based on reporting by <a href="https://www.sacbee.com/profile/312031078/">Graham Womack</a></p>
-            <p class="dateline">Updated <time datetime="2026-12-14T07:14:00-08:00">December 14, 2026 at 7:14 a.m.</time></p>
+      <div class="capture-intro">
+        <header class="article-column article-heading">
+          <p class="article-category"><a href="https://www.sacbee.com/news/local/">Local</a></p>
+          <h1 id="headline" data-narration>Helping the helpers: How a Sacramento mental illness nonprofit assists loved ones</h1>
+          <p class="byline">By <a href="https://www.sacbee.com/profile/312031078/">Graham Womack</a></p>
+          <div class="article-metadata">
+            <p>Updated <time datetime="2026-12-14T07:14:00-08:00">December 14, 2026 7:14 AM</time></p>
+            <button class="article-utility gift-trigger" id="share-story" type="button" aria-haspopup="dialog">
+              <img src="./assets/gift-icon.png" width="20" height="20" alt=""> Gift Article
+            </button>
           </div>
-          <div class="story-actions" aria-label="Article actions">
-            <button class="button button-outline" id="save-story" type="button" aria-pressed="false">
-              <span class="icon bookmark" aria-hidden="true"></span> <span id="save-label">Save</span>
+        </header>
+
+        <div class="article-column">
+          <a class="video-frame video-portrait" href="https://www.sacbee.com/news/local/article318465131.html" aria-label="Watch the video on the original Sacramento Bee article">
+            <img src="./assets/story-video.png" width="800" height="1422" alt="">
+          </a>
+
+          <div class="listen-player" id="listen-player">
+            <button class="article-utility" type="button" data-listen-toggle>
+              <img src="./assets/headphones-icon.png" width="24" height="24" alt="">
+              <span data-listen-label>Listen to this article</span>
             </button>
-            <button class="button button-outline" id="share-story" type="button" aria-haspopup="dialog">
-              <span class="icon share" aria-hidden="true">↗</span> Share
-            </button>
+            <button class="article-utility stop-audio" type="button" data-listen-stop hidden>Stop audio</button>
+            <span role="status"></span>
+          </div>
+
+          <div class="article-text lead-copy">
+            <aside class="quick-take" id="quick-take" aria-labelledby="quick-take-heading">
+              <header class="quick-take-header">
+                <span>Summary</span>
+                <h2 id="quick-take-heading">Quick take</h2>
+              </header>
+              <p class="quick-take-copy" data-preview-narration>
+                Joanna Jurgens looked for support when a loved one experienced a mental health episode. She now helps facilitate family support group meetings through NAMI Sacramento.
+                The nonprofit is one of three featured in The Bee’s Dream Big holiday drive and has faced a financial shortfall since a state grant ended.
+              </p>
+              <p class="quick-take-source">Written from this article's reporting.</p>
+            </aside>
           </div>
         </div>
-      </header>
 
-      <figure class="hero">
-        <img src="./assets/community-support.jpg" width="1440" height="960" alt="Illustration of mismatched chairs and mugs around a table in a sunny meeting room." fetchpriority="high">
-        <figcaption>Illustration for the SacBee prototype.</figcaption>
-      </figure>
+        <div class="ad-band ad-band-square" id="subscription-ad" aria-label="Advertisement">
+          <img src="./assets/clio-square.png" width="600" height="500" alt="Clio. Run your legal world.">
+        </div>
 
-      <div class="story-body">
-        <p class="lede">When someone experiences a mental health crisis, the people closest to them often need support of their own. NAMI Sacramento brings family members together to share what they’re going through and learn from people who have been there.</p>
-        <section aria-labelledby="family-support">
-          <h2 id="family-support">A place for families to turn</h2>
-          <p>Joanna Jurgens went looking for guidance when a loved one experienced a mental health episode nearly two decades ago. She eventually found the National Alliance on Mental Illness. Now she helps lead family support meetings in the Sacramento area.</p>
-          <p>At a meeting in Folsom, participants described how helpful it was to talk with people facing similar situations. Family members can attend even if their loved one doesn’t take part in NAMI’s separate peer program.</p>
+        <section class="article-column article-text lead-copy subscription-offer" id="subscription-offer" aria-labelledby="subscription-offer-heading">
+          <h2 id="subscription-offer-heading">Subscribe to continue reading</h2>
+          <div class="subscription-offer-content">
+            <img src="./assets/subscription-bee-wordmark.png" width="520" height="52" alt="The Sacramento Bee">
+            <p class="subscription-price"><strong>$1.99 for 3 Months</strong></p>
+            <p class="subscription-description">Local stories, trusted journalism—<br>online and in-app.</p>
+            <button class="subscription-cta" id="subscription-unlock" type="button" aria-controls="article-body article-ending">Get unlimited access</button>
+            <p class="subscription-account">Already a subscriber? <a href="https://myaccount.sacbee.com/sac_sb/home">Log In</a></p>
+          </div>
         </section>
-        <section aria-labelledby="funding">
-          <h2 id="funding">Keeping meetings accessible</h2>
-          <p>After a state grant ended, NAMI Sacramento had fewer resources for in-person programs. The nonprofit is looking for community partners and additional places to hold meetings across the region.</p>
-        </section>
-        <section aria-labelledby="how-to-help">
-          <h2 id="how-to-help">How to help</h2>
-          <p>NAMI Sacramento is one of three nonprofits featured in Dream Big, a holiday giving campaign from The Sacramento Bee and the Sacramento Region Community Foundation.</p>
-          <a class="text-link" href="https://www.sacbee.com/news/local/article317963578.html">Read about the Dream Big campaign <span aria-hidden="true">↗</span></a>
-        </section>
-        <div class="source-note">
-          <p>This prototype uses an abridged summary of the published reporting.</p>
-          <a class="text-link" id="original-story" href="https://www.sacbee.com/news/local/article318465131.html">Read the original in The Sacramento Bee <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div id="article-body" hidden>
+        <div class="article-column article-text">
+          <p id="story-paragraph-1" tabindex="-1" data-narration>When one of her loved ones experienced their first mental health episode nearly 20 years ago, Joanna Jurgens knew her family member needed help.</p>
+        </div>
+
+        <div class="article-column capture-video-break">
+          <section class="top-videos" aria-labelledby="video-heading">
+            <h2 id="video-heading">Top Videos</h2>
+            <a class="video-frame" href="https://www.sacbee.com/news/local/article318465131.html" aria-label="Open the top videos on the original Sacramento Bee article">
+              <img src="./assets/top-videos.png" width="1100" height="619" alt="">
+            </a>
+          </section>
+
+          <div class="article-text">
+            <p id="story-paragraph-2" tabindex="-1" data-narration>But she also wondered what was available for her as a relative.</p>
+            <p data-narration>Anyone who’s had a loved one grapple with mental illness might have experienced the realization that they, too, as a family member could use emotional support and guidance. Still, finding these things is sometimes no easy feat, as Jurgens experienced when she asked a doctor where she might go.</p>
+            <p data-narration>“He said there was nowhere,” Jurgens said. “I just thought to myself, ‘How can that be?’”</p>
+          </div>
+
+          <figure class="inline-promo">
+            <img src="./assets/you-are-not-broken.png" width="840" height="664" alt="You are not broken. Millions of women experience changes in desire. The science is clear. The support is here. Learn More.">
+          </figure>
+        </div>
+
+        <div class="capture-first-photo">
+          <div class="article-column article-text">
+            <p id="story-paragraph-5" tabindex="-1" data-narration>In time, Jurgens found somewhere: the nonprofit National Alliance on Mental Illness. Today, the 63-year-old Jurgens helps facilitate <a href="https://www.sacbee.com/news/local/article318122844.html">family support group meetings through NAMI Sacramento</a>, assisting people who face the same sort of crisis she once encountered.</p>
+            <figure class="news-photo">
+              <img src="./assets/joanna-jurgens.jpg" width="1456" height="970" alt="Joanna Jurgens speaks during a group meeting as a participant takes notes.">
+              <figcaption>Joanna Jurgens, co-facilitator of a NAMI Sacramento family support group, answers a question during a meeting in Folsom on Tuesday, Dec. 8, 2026. “Many people come to these groups who are in full-blown crisis. Their loved one is on the streets, they’re mentally ill. They don’t understand that they’re mentally ill. Where do they go? What do they do? So come to NAMI. We can help guide you,” Jurgens said. RENÉE C. BYER <i>rbyer@sacbee.com</i></figcaption>
+            </figure>
+            <p id="story-paragraph-6" tabindex="-1" data-narration>NAMI Sacramento is part of this year’s Dream Big for Small Nonprofits collaboration with The Sacramento Bee and Sacramento Region Community Foundation. The Dream Big initiative, the successor to our longtime Book of Dreams holiday drive, seeks to raise money for the organization and two other emerging nonprofits that do notable work — but might not get the attention that larger organizations do. Dream Big aims to raise at least $60,000, $20,000 for each of the three nonprofits. So far, The Bee is a quarter of the way toward that goal.</p>
+          </div>
+          <a class="for-you-tab" href="#recommended-for-you" aria-label="For you, recommended stories"><span aria-hidden="true"></span> ← For You</a>
+        </div>
+
+        <div class="ad-band ad-band-square ad-band-tall" id="adobe-illustrator-ad" aria-label="Advertisement">
+          <div class="ad-card">
+            <img src="./assets/adobe-illustrator-ad.png" width="600" height="500" alt="Adobe Illustrator Generative Recolor. Prompt a new color palette.">
+            <button class="close-ad" type="button" aria-label="Dismiss Adobe Illustrator advertisement"></button>
+          </div>
+        </div>
+
+        <div class="article-column article-text capture-first-section">
+          <p data-narration>An earlier story in the Dream Big series looked at <a href="https://www.sacbee.com/news/local/article318122844.html">a peer support group NAMI Sacramento offers to people dealing with mental illness</a>. But it is not a precursor for a person’s loved one to be involved in the peer support program in order for them to take advantage of the family resources the organization offers.</p>
+          <h2 id="family-support" data-narration>Who NAMI Sacramento helps</h2>
+          <p data-narration>In a quiet room at a Folsom pizzeria, Paul Segura waited for a Tuesday evening family support group through NAMI Sacramento to begin.</p>
+          <p data-narration>Segura, a 63-year-old retired state worker who lives in Folsom, is father to a man who deals with bipolar disorder and what Segura phrased as “schizophrenia tendencies.” His son has been diagnosed for roughly seven years. Segura doesn’t know how long his son went undiagnosed.</p>
+          <p data-narration>Through a handful of earlier NAMI Sacramento support meetings he had attended, Segura has learned about things like anosognosia, a psychological condition in which people don’t believe they are sick. Overall, Segura has found the group sessions “very helpful,” he said.</p>
+          <p data-narration>“It’s nice to hear other people that are in a similar situation,” Segura said. “Because it seems so unique that you think that you’re the only one. But it’s not.”</p>
+          <p data-narration>Sitting next to him during the session was Arthur Reed, 76, a retired community college professor. Reed was there for the second time, he said during an interview before the group began. His 52-year-old daughter was a middle school teacher before becoming disabled due to schizophrenia.</p>
+        </div>
+
+        <div class="ad-band ad-band-wide" aria-label="Advertisement">
+          <img src="./assets/virginia-ad.png" width="1940" height="500" alt="Cozy stays, cool prices. Sponsored by West Virginia.">
+        </div>
+
+        <div class="article-column article-text capture-second-photo">
+          <p data-narration>Reed’s daughter was diagnosed around three years ago. He learned of NAMI about six months ago, he estimated. Like Segura, he has appreciated the community the meetings can offer.</p>
+          <p data-narration>“We’re all in the same boat, trying to find help because there’s not much help out there,” Reed said.</p>
+
+          <figure class="news-photo">
+            <img src="./assets/folsom-support-group.jpg" width="1456" height="970" alt="Participants at a NAMI Sacramento family support meeting gather around a table.">
+            <figcaption>Joanna Jurgens, co-facilitator of a NAMI Sacramento family support group, right, speaks with family members Paul Segura, 63, left, and Arthur Reed, 76, center, at a table as they wait for the meeting to begin in Folsom on Tuesday, Dec. 8. “NAMI has a helpline. Everyone who mans that phone is very knowledgeable, very helpful, very kind and nonjudgmental,” Jurgens said. RENÉE C. BYER <i>rbyer@sacbee.com</i></figcaption>
+          </figure>
+
+          <p data-narration>At the small group at the Folsom pizzeria were a few other people and Jurgens’s co-facilitator, Elizabeth Kaino Hopper, 70, a Carmichael resident. Hopper said while she waited for people to arrive that she’d been lucky. After her daughter experienced a psychotic break and was hospitalized roughly 15 years ago, Hopper almost immediately learned about NAMI.</p>
+        </div>
+
+        <div class="ad-band ad-band-coast" id="coast-ad" aria-label="Advertisement">
+          <div class="ad-card">
+            <img src="./assets/coast-ad.png" width="1174" height="660" alt="Uncover more treasure. Discover hidden gems while savoring time spent by the coast.">
+            <button class="close-ad" id="close-coast" type="button" aria-label="Dismiss this advertisement"></button>
+          </div>
+        </div>
+
+        <div class="article-column article-text capture-final-section">
+          <p data-narration>“We have people coming here that sometimes it’s taken a decade or more either to find us or to get to a point where the person says maybe it would be good to have some support,” Hopper said.</p>
+          <p data-narration>Having been an adjunct instructor at UC Davis, Hopper quickly jumped into volunteer facilitation work for NAMI Sacramento. The organization relies on volunteers like Hopper and Jurgens who might spread out literature pamphlets for group attendees, encourage them to check in if they’re comfortable or offer helpful tips.</p>
+          <p data-narration>In general, there are a limited number of resources available to loved ones of a person grappling with mental illness. Of the other options, one is Al-Anon, a 12-step program for family members of alcoholics that addresses co-dependence and emphasizes loving detachment. This only goes so far for some people who wind up making their way to NAMI Sacramento.</p>
+          <p data-narration>“Some of the people have come from Al-Anon and Al-Anon just really kind of doesn’t fit this,” Jurgens said. “Because you don’t just say, ‘OK, you got to deal with this and when you’re ready to deal with this, let me know.’”</p>
+          <p data-narration>Jurgens said about the time that the Tuesday support group was getting underway that NAMI emphasized self-care.</p>
+          <p data-narration>“If we’re not well, we can’t take care of our loved one,” Jurgens said.</p>
+
+          <figure class="news-photo">
+            <img src="./assets/elizabeth-hopper.jpg" width="1456" height="971" alt="Elizabeth Kaino Hopper gestures from across a table at a support group meeting.">
+            <figcaption>Elizabeth Kaino Hopper, co-facilitator of a NAMI Sacramento family support group, gestures during a meeting in Folsom on Tuesday, Dec. 8, 2026. A timer sits on the table to ensure everyone has an equal amount of time to speak. Hopper said she was lucky to learn about NAMI early, when her daughter experienced a psychotic break and was hospitalized about 15 years ago. RENÉE C. BYER <i>rbyer@sacbee.com</i></figcaption>
+          </figure>
+
+          <h2 id="funding" data-narration>Why NAMI Sacramento needs help</h2>
+          <p id="story-paragraph-22" tabindex="-1" data-narration>NAMI Sacramento has experienced a financial shortfall in recent years, as a state grant that it used to receive ended, according to Eric Bailey, who is executive director for the local branch of the organization.</p>
+        </div>
+
+        <div class="ad-band ad-band-wide" id="west-virginia-funding-ad" aria-label="Advertisement">
+          <img src="./assets/virginia-ad.png" width="1940" height="500" alt="Cozy stays, cool prices. Sponsored by West Virginia.">
+        </div>
+
+        <div class="article-column article-text article-continuation">
+          <h2 id="how-to-help">How to donate</h2>
+          <p>Visit <a href="https://sacregcf.org/dreambig">the Dream Big campaign fund</a> for ways to give or <a id="original-story" href="https://www.sacbee.com/news/local/article318465131.html">read the complete article at The Sacramento Bee</a>.</p>
+          <p data-narration>Donations to NAMI Sacramento through The Bee’s Dream Big fund can be made online at <a href="https://sacregcf.org/dreambig">sacregcf.org/dreambig</a>, where you can make a tax-deductible gift by credit card. You also will find instructions on how to give and information about the other two nonprofits: <a href="https://placernaturecenter.org/">Placer Nature Center</a> and <a href="https://bgmhsacramento.org/">Bishop Gallegos Maternity Home</a>.</p>
+          <p data-narration>To give by check, make your check payable to Sacramento Region Community Foundation, with “Dream Big” noted in the memo line, and mail it to: Sacramento Region Community Foundation, 955 University Ave. Suite A, Sacramento, CA 95825.</p>
+        </div>
+
+        <div class="ad-band ad-band-donation" aria-label="Advertisement">
+          <img src="./assets/clio-donation-banner.png" width="2008" height="248" alt="Clio. The authoritative AI for legal work.">
+        </div>
+
+        <div class="article-column article-text article-continuation donation-follow-up">
+          <p data-narration>To donate appreciated assets, or to set up a wire or ACH transfer to the fund, please reach out to Chelsea Fahr, the Foundation’s Senior Director of Philanthropy, at <a href="mailto:chelsea@sacregcf.org">chelsea@sacregcf.org</a> for instructions.</p>
+          <p class="publication-note">This story was originally published <time datetime="2026-12-14T06:00:00-08:00">December 14, 2026 at 6:00 AM</time>.</p>
         </div>
       </div>
     </article>
 
-    <aside class="story-sidebar" aria-label="Campaign and story navigation">
-      <section class="campaign" aria-labelledby="campaign-title">
-        <div class="campaign-rule" aria-hidden="true"></div>
-        <h2 id="campaign-title">Dream Big for Small Nonprofits</h2>
-        <p>The Bee’s holiday giving campaign highlights three nonprofits serving the Sacramento region.</p>
-        <a href="https://www.sacbee.com/news/local/article317963578.html" class="button button-light">Explore Dream Big <span aria-hidden="true">↗</span></a>
+    <div class="article-column article-ending" id="article-ending" hidden>
+      <section class="article-feedback" aria-labelledby="feedback-heading">
+        <h2 id="feedback-heading">Want to see more content like this?</h2>
+        <div class="feedback-options">
+          <button type="button" data-feedback="more" aria-label="Show me more content like this" aria-pressed="false">
+            <img src="./assets/feedback-up.png" width="46" height="39" alt="">
+          </button>
+          <button type="button" data-feedback="less" aria-label="Show me less content like this" aria-pressed="false">
+            <img src="./assets/feedback-down.png" width="46" height="39" alt="">
+          </button>
+        </div>
+        <span class="visually-hidden" id="feedback-status" role="status"></span>
       </section>
-      <nav class="story-jump" aria-labelledby="jump-title">
-        <h2 id="jump-title">In this story</h2>
-        <a href="#family-support">A place for families to turn</a>
-        <a href="#funding">Keeping meetings accessible</a>
-        <a href="#how-to-help">How to help</a>
-      </nav>
-    </aside>
 
-    <section class="related" aria-labelledby="related-heading">
-      <h2 id="related-heading">More from Dream Big</h2>
-      <div class="related-grid">
-        <a href="https://www.sacbee.com/news/local/article318122844.html">How NAMI Sacramento supports people living with mental illness <span aria-hidden="true">↗</span></a>
-        <a href="https://www.sacbee.com/news/local/article318161792.html">Meet the nonprofits featured in this year’s holiday campaign <span aria-hidden="true">↗</span></a>
+      <section class="article-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related Stories from Sacramento Bee</h2>
+        <div class="related-stories">
+          <article>
+            <p class="related-category">Local</p>
+            <h3><a href="https://www.sacbee.com/news/local/article318122844.html">This Sacramento nonprofit serves the mentally ill and their families. How you can help</a></h3>
+            <time datetime="2026-11-27T05:00:00-08:00">November 27, 2026 5:00 AM</time>
+          </article>
+          <article>
+            <p class="related-category">Local</p>
+            <h3><a href="https://www.sacbee.com/news/local/article318161792.html">As the season of giving approaches, you can ‘Dream Big’ with our charity effort</a></h3>
+            <time datetime="2026-11-22T05:00:00-08:00">November 22, 2026 5:00 AM</time>
+          </article>
+        </div>
+      </section>
+
+      <section class="article-author" aria-labelledby="author-name">
+        <div class="author-header">
+          <img class="author-photo" src="./assets/graham-womack.png" width="90" height="90" alt="">
+          <div class="author-details">
+            <h2 id="author-name"><a href="https://www.sacbee.com/profile/312031078/">Graham Womack</a></h2>
+            <cite>The Sacramento Bee</cite>
+            <a href="mailto:gwomack@sacbee.com" aria-label="Email Graham Womack">
+              <img src="./assets/author-email.png" width="36" height="32" alt="">
+            </a>
+            <a class="author-phone" href="tel:+19163211085">
+              <img src="./assets/author-phone.png" width="32" height="32" alt=""> <span>916-321-1085</span>
+            </a>
+          </div>
+        </div>
+        <p>Graham Womack is a general assignment reporter for The Sacramento Bee. Prior to joining The Bee full-time in September 2025, he freelanced for the publication for several years. His work has won several California Journalism Awards and spurred state legislation.</p>
+      </section>
+
+      <section class="article-conversation" aria-labelledby="conversation-heading">
+        <div class="conversation-heading-row">
+          <h2 id="conversation-heading">Join the Conversation</h2>
+          <button class="conversation-follow" id="conversation-follow" type="button" aria-pressed="false">Follow</button>
+          <button class="conversation-account" id="conversation-account" type="button">Sign out</button>
+        </div>
+
+        <form class="comment-composer" id="comment-composer">
+          <span class="comment-avatar" aria-hidden="true">EF</span>
+          <label class="visually-hidden" for="comment-input">Write a comment</label>
+          <div class="comment-field">
+            <textarea id="comment-input" placeholder="Start the conversation, EfrenCast" maxlength="1000" rows="1"></textarea>
+            <button class="comment-submit" id="comment-submit" type="submit" hidden>Post comment</button>
+          </div>
+        </form>
+
+        <p id="conversation-signed-out" hidden>Sign in to join the conversation.</p>
+        <p class="conversation-guidelines">Conversations are opinions of our readers and are subject to the <a href="https://www.sacbee.com/trust-transparency/article288136685.html/">Community Guidelines</a>.</p>
+        <div class="comments-toolbar">
+          <h3>All comments</h3>
+          <div class="comments-controls">
+            <label class="comment-sort">
+              <span class="visually-hidden">Sort comments</span>
+              <select id="comment-sort">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+              </select>
+            </label>
+            <button class="conversation-notifications" id="conversation-notifications" type="button" aria-label="Conversation notifications" aria-pressed="false">
+              <img src="./assets/conversation-bell.png" width="28" height="30" alt="">
+            </button>
+          </div>
+        </div>
+
+        <div class="comments-empty" id="comments-empty">
+          <button id="start-conversation" type="button">
+            <span class="empty-comment-icon" aria-hidden="true"><img src="./assets/conversation-empty-icon.png" width="22" height="22" alt=""></span>
+            Start the conversation
+          </button>
+        </div>
+        <ul class="local-comments" id="local-comments" aria-label="Comments" hidden></ul>
+
+        <section class="active-conversations" aria-labelledby="active-conversations-heading">
+          <h3 id="active-conversations-heading">Active Conversations</h3>
+          <ul class="active-conversation-list">
+            <li>
+              <a class="active-conversation" href="https://www.charlotteobserver.com/news/business/article318396969.html">
+                <img class="active-conversation-photo" src="./assets/active-chat-banks.png" width="120" height="120" alt="">
+                <div>
+                  <h4>Wells Fargo, Bank of America CEOs expect more job cuts: ‘We believe in AI out to the wazoo’</h4>
+                  <span class="conversation-count"><img src="./assets/conversation-count-icon.png" width="28" height="27" alt=""><span>8<span class="visually-hidden"> comments</span></span></span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="active-conversation" href="https://www.charlotteobserver.com/news/local/article318493755.html">
+                <img class="active-conversation-photo" src="./assets/active-chat-transit.png" width="120" height="120" alt="">
+                <div>
+                  <h4>Charlotte’s new transit CEO offers two priorities as he prepares to take over</h4>
+                  <span class="conversation-count"><img src="./assets/conversation-count-icon.png" width="28" height="27" alt=""><span>10<span class="visually-hidden"> comments</span></span></span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <p class="conversation-credit">Powered by <img src="./assets/viafoura-wordmark.png" width="169" height="36" alt="Viafoura"></p>
+        <p class="visually-hidden" id="conversation-status" role="status"></p>
+      </section>
+    </div>
+
+    <section class="recommendations" id="recommended-for-you" aria-labelledby="recommendations-heading">
+      <div class="recommendations-wrap">
+        <h2 id="recommendations-heading">Recommended For You</h2>
+        <p class="recommendations-credit">
+          Powered by <img src="./assets/recommendations-trend-hunter.png" width="162" height="41" alt="Trend Hunter">
+        </p>
+
+        <div class="recommendations-grid">
+          <aside class="recommendation-card recommendation-ad" aria-label="Advertisement">
+            <p>Advertisement</p>
+            <img src="./assets/recommendations-ad.png" width="600" height="500" alt="Advertisement for black boxer briefs." loading="lazy">
+          </aside>
+
+          <a class="recommendation-card recommendation-story" href="https://www.newsbreak.com/san-luis-obispo-tribune-1592586/5066080814991-cal-poly-faculty-could-go-on-indefinite-strike-here-s-what-to-know">
+            <img src="./assets/recommendations-cal-poly.png" width="654" height="436" alt="" loading="lazy">
+            <p>The Tribune</p>
+            <h3>Cal Poly faculty could go on ‘indefinite’ strike. Here’s what to know</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.newsobserver.com/news/politics-government/article318516851.html">
+            <img src="./assets/recommendations-cary.png" width="653" height="436" alt="" loading="lazy">
+            <p>The News &amp; Observer</p>
+            <h3>Cary is cutting services at its waste center. Where can you take your trash?</h3>
+          </a>
+
+          <aside class="recommendation-card recommendation-ad" id="recommendations-more" aria-label="Advertisement">
+            <p>Advertisement</p>
+            <img src="./assets/recommendations-ad-second.png" width="600" height="500" alt="Clio. One standard, every jurisdiction you practice in." loading="lazy">
+          </aside>
+
+          <a class="recommendation-card recommendation-story" href="https://www.sacbee.com/news/local/article318499043.html">
+            <img src="./assets/recommendations-meeting.png" width="654" height="436" alt="" loading="lazy">
+            <p>The Sacramento Bee</p>
+            <h3>Citrus Heights’ DUI drama, ‘inappropriate relationship’ allegation. The story so far</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.newsbreak.com/san-luis-obispo-tribune-1592586/5060907350905-how-much-can-slo-county-beach-town-grow-supervisors-keep-tight-rein-on-building">
+            <img src="./assets/recommendations-coast.png" width="653" height="436" alt="" loading="lazy">
+            <p>The Tribune</p>
+            <h3>How much can SLO County beach town grow? Supervisors keep tight rein on building</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.idahostatesman.com/news/local/community/boise/article318461612.html">
+            <img src="./assets/recommendations-kratom.png" width="653" height="436" alt="" loading="lazy">
+            <p>Idaho Statesman</p>
+            <h3>Idaho lawmakers didn’t ban kratom this year. Now Boise and Meridian might</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.kansas.com/news/local/article318518093.html">
+            <img src="./assets/recommendations-crosswalk.png" width="654" height="436" alt="" loading="lazy">
+            <p>Wichita Eagle</p>
+            <h3>City to add crosswalk to dangerous north Wichita roadway</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.miamiherald.com/news/traffic/article318491116.html">
+            <img src="./assets/recommendations-g20.png" width="653" height="436" alt="" loading="lazy">
+            <p>Miami Herald</p>
+            <h3>Driving during the G20 summit? Check the roads that will be closed</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" id="recommendations-bay-area" href="https://www.sacbee.com/news/local/transportation/article318500382.html">
+            <img src="./assets/recommendations-bay-area-bridge.png" width="653" height="435" alt="" loading="lazy">
+            <p>The Sacramento Bee</p>
+            <h3>Deadly crash off bridge closes stretch of Bay Area highway overnight, into weekend</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.star-telegram.com/news/local/fort-worth/article318538538.html">
+            <img src="./assets/recommendations-fort-worth.png" width="654" height="435" alt="" loading="lazy">
+            <p>Fort Worth Star-Telegram</p>
+            <h3>Drunk driver faces murder charge after fatal head-on crash in Fort Worth: police</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.kansascity.com/news/politics-government/article318460864.html">
+            <img src="./assets/recommendations-missouri-schools.png" width="653" height="435" alt="" loading="lazy">
+            <p>The Kansas City Star</p>
+            <h3>Missouri, already near bottom of US, may slash school funding. ‘We’re being squeezed’</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.sacbee.com/news/local/article318438827.html">
+            <img src="./assets/recommendations-elk-grove.png" width="653" height="436" alt="" loading="lazy">
+            <p>The Sacramento Bee</p>
+            <h3>Elk Grove schools to charge families for lost, willfully damaged Chromebooks</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.charlotteobserver.com/news/local/education/article318458761.html">
+            <img src="./assets/recommendations-unc-charlotte.png" width="654" height="436" alt="" loading="lazy">
+            <p>The Charlotte Observer</p>
+            <h3>UNC Charlotte should be ‘screaming’ about state funding imbalance, trustees say</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.thenewstribune.com/news/weather-news/article318493762.html">
+            <img src="./assets/recommendations-pierce-outage.png" width="653" height="436" alt="" loading="lazy">
+            <p>The News Tribune</p>
+            <h3>Over 10,000 without power in Pierce County. Here’s what we know</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" id="recommendations-olympia" href="https://www.theolympian.com/news/local/article318512741.html">
+            <img src="./assets/recommendations-olympia.png" width="653" height="435" alt="" loading="lazy">
+            <p>The Olympian</p>
+            <h3>Hospitalized Olympia woman dies over a month after being struck by patrol deputy</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.kansascity.com/news/local/article318534101.html">
+            <img src="./assets/recommendations-independence.png" width="654" height="435" alt="" loading="lazy">
+            <p>The Kansas City Star</p>
+            <h3>Motorcyclist dies after hitting trailer without brake lights near Independence</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/blue-chip-group-issues-allergy-alert-undeclared-wheat-augason-farms-vegetable-medley">
+            <img src="./assets/recommendations-vegetable-recall.png" width="653" height="435" alt="" loading="lazy">
+            <p>Lexington Herald-Leader</p>
+            <h3>Vegetables recalled due to a possible life-threatening allergic reaction</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.newsobserver.com/news/politics-government/state-politics/article318323342.html">
+            <img src="./assets/recommendations-nc-chair.png" width="653" height="436" alt="" loading="lazy">
+            <p>The News &amp; Observer</p>
+            <h3>How the nation’s youngest Democratic Party chair helped flip NC blue</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.kansas.com/opinion/opn-columns-blogs/dion-lefler/article318495970.html">
+            <img src="./assets/recommendations-kansas-sheriff.png" width="654" height="436" alt="" loading="lazy">
+            <p>Wichita Eagle</p>
+            <h3>Rural sheriff takes on Kansas Republican Party’s ‘Loyalty Committee’ | Opinion</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" href="https://www.kansascity.com/news/politics-government/article318454555.html">
+            <img src="./assets/recommendations-kansas-gop.png" width="653" height="436" alt="" loading="lazy">
+            <p>The Kansas City Star</p>
+            <h3>Kansas GOP chair blames Trump policies for historic election losses in the state</h3>
+          </a>
+
+          <a class="recommendation-card recommendation-story" id="recommendations-ro-khanna" href="https://www.fresnobee.com/news/california/article318347837.html">
+            <img src="./assets/recommendations-ro-khanna.png" width="653" height="436" alt="" loading="lazy">
+            <p>The Sacramento Bee</p>
+            <h3>As Ro Khanna weighs White House run, will voters trust a Silicon Valley populist?</h3>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="wordmark" href="./index.html" aria-label="SacBee article prototype">SacBee<span aria-hidden="true">.</span></a>
-      <a class="text-link" href="./design-system/index.html">Design system <span aria-hidden="true">↗</span></a>
+  <footer class="reference-footer" id="site-footer">
+    <div class="reference-footer-wrap">
+      <div class="footer-brand">
+        <a href="https://www.mcclatchy.com/"><img src="./assets/footer-mcclatchy.png" width="288" height="43" alt="McClatchy Media"></a>
+        <p>Part of the McClatchy Media Network</p>
+      </div>
+
+      <nav class="footer-directory" aria-label="Footer directory">
+        <section aria-labelledby="footer-about">
+          <h2 id="footer-about">About</h2>
+          <ul>
+            <li><a href="https://www.mcclatchy.com/our-impact/markets/the-sacramento-bee">About Us</a></li>
+            <li><a href="https://www.sacbee.com/site-map/">Site Map</a></li>
+            <li><a href="https://www.sacbee.com/customer-service">Contact Us</a></li>
+            <li><a href="https://sacbee.newspapers.com/">Archives</a></li>
+          </ul>
+          <p class="footer-social-label">Connect with us:</p>
+          <ul class="footer-social" aria-label="Social media">
+            <li><a href="https://www.facebook.com/sacramentobee" aria-label="Facebook"><img src="./assets/footer-facebook.png" width="32" height="34" alt=""></a></li>
+            <li><a href="https://x.com/sacbee_news" aria-label="X"><img src="./assets/footer-x.png" width="34" height="34" alt=""></a></li>
+            <li><a href="https://www.youtube.com/sacramentobee" aria-label="YouTube"><img src="./assets/footer-youtube.png" width="34" height="34" alt=""></a></li>
+            <li><a href="https://www.instagram.com/sacramentobee/" aria-label="Instagram"><img src="./assets/footer-instagram.png" width="34" height="34" alt=""></a></li>
+            <li><a href="https://www.tiktok.com/@sacbee_news" aria-label="TikTok"><img src="./assets/footer-tiktok.png" width="32" height="34" alt=""></a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="footer-subscriptions">
+          <h2 id="footer-subscriptions">Subscriptions</h2>
+          <ul>
+            <li><a href="https://www.sacbee.com/customer-service">Customer Service</a></li>
+            <li><a href="https://www.sacbee.com/subscribe">Start a Subscription</a></li>
+            <li><a href="https://www.sacbeeoffers.com/st/lookup">Cancel a Subscription</a></li>
+            <li><a href="https://myaccount.sacbee.com/sac_sb/home">Make a Payment</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="footer-advertising">
+          <h2 id="footer-advertising">Advertising</h2>
+          <ul>
+            <li><a href="https://winwithmcclatchy.com/advertising-options">McClatchy Advertising</a></li>
+            <li><a href="https://winwithmcclatchy.com/advertising-options">Place an Ad</a></li>
+            <li><a href="https://placeclassifieds.mcclatchy.com/classifieds/sacramento/index.html">Place a Classified Ad</a></li>
+            <li><a href="https://placecelebration.mcclatchy.com/classifieds/sacramento/index.html">Place an Ad - Celebrations</a></li>
+            <li><a href="https://sacbee.obituaries.com/">Place an Obituary</a></li>
+            <li><a href="https://hiring.mcclatchy.com/advertising-options">Staffing Solutions</a></li>
+            <li><a href="https://winwithmcclatchy.com/industry/political-advocacy">Political | Advocacy Advertising</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="footer-explore">
+          <h2 id="footer-explore">Explore</h2>
+          <ul class="footer-explore">
+            <li><a href="https://www.sacbee.com/e-edition/today/"><img src="./assets/footer-edition.png" width="34" height="38" alt="">Read Today's Edition</a></li>
+            <li><a href="https://www.sacbee.com/mobile/"><img src="./assets/footer-mobile.png" width="34" height="38" alt="">Mobile Apps</a></li>
+            <li><a href="https://www.sacbee.com/newsletters"><img src="./assets/footer-newsletters.png" width="34" height="38" alt="">Newsletters</a></li>
+            <li><a href="https://www.sacbee.com/entertainment/games-puzzles"><img src="./assets/footer-games.png" width="34" height="38" alt="">Puzzles &amp; Games</a></li>
+            <li><a href="https://www.sacbee.com/entertainment/horoscopes"><img src="./assets/footer-horoscopes.png" width="34" height="38" alt="">Horoscopes</a></li>
+          </ul>
+        </section>
+      </nav>
+
+      <nav class="footer-policies" aria-label="Policies">
+        <a href="https://www.sacbee.com/site-services/copyright">Copyright</a>
+        <a href="https://www.sacbee.com/trust-transparency/article288136685.html/">Commenting Policy</a>
+        <a href="https://www.mcclatchy.com/privacy-policy/">Privacy Policy</a>
+        <button id="footer-cookies" type="button" aria-haspopup="dialog">Cookie Preferences</button>
+        <a href="https://my.datasubject.com/16A0CuTCdGtXx3A1C/79050">Your Privacy Choices</a>
+        <a href="https://www.mcclatchy.com/terms-of-service/">Terms of Service</a>
+      </nav>
     </div>
   </footer>
+
+  <dialog class="share-dialog" id="cookie-preferences" aria-labelledby="cookie-heading">
+    <form method="dialog">
+      <div class="dialog-heading">
+        <h2 id="cookie-heading">Cookie Preferences</h2>
+        <button class="button button-outline" type="submit">Close</button>
+      </div>
+    </form>
+    <p>This local preview uses browser storage for saved articles, feedback, and comments. You can manage that data in your browser settings.</p>
+  </dialog>
 
   <div id="save-status" class="visually-hidden" role="status"></div>
   <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-heading">
     <form method="dialog">
       <div class="dialog-heading">
-        <h2 id="share-heading">Share this story</h2>
+        <h2 id="share-heading">Gift Article</h2>
         <button class="button button-outline" aria-label="Close sharing">Close</button>
       </div>
     </form>
-    <label for="share-url">Original article link</label>
+    <p class="gift-note"><a href="https://www.sacbee.com/news/local/article318465131.html">Open the original story</a> to create a subscriber gift link.</p>
+    <label for="share-url">Regular article link</label>
     <div class="share-input">
       <input id="share-url" type="url" readonly>
       <button class="button button-primary" id="copy-link" type="button">Copy link</button>

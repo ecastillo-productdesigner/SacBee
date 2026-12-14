@@ -9,6 +9,8 @@ const contentTypes = {
   ".html": "text/html; charset=utf-8",
   ".jpg": "image/jpeg",
   ".js": "text/javascript; charset=utf-8",
+  ".png": "image/png",
+  ".woff2": "font/woff2",
 };
 
 createServer(async (request, response) => {

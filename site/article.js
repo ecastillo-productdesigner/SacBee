@@ -56,3 +56,28 @@ copyButton.addEventListener("click", async () => {
 });
 
 dialog.addEventListener("close", () => shareButton.focus());
+
+const subscriptionOffer = document.querySelector("#subscription-offer");
+const unlockButton = document.querySelector("#subscription-unlock");
+const articleBody = document.querySelector("#article-body");
+const articleEnding = document.querySelector("#article-ending");
+const articleStart = document.querySelector("#story-paragraph-1");
+
+unlockButton.addEventListener("click", () => {
+  articleBody.hidden = false;
+  articleEnding.hidden = false;
+  subscriptionOffer.hidden = true;
+  articleStart.focus({ preventScroll: true });
+  articleStart.scrollIntoView({ block: "start" });
+}, { once: true });
+
+for (const closeButton of document.querySelectorAll(".close-ad")) {
+  closeButton.addEventListener("click", () => {
+    closeButton.closest(".ad-band").hidden = true;
+  });
+}
+
+const cookieButton = document.querySelector("#footer-cookies");
+const cookiePreferences = document.querySelector("#cookie-preferences");
+cookieButton.addEventListener("click", () => cookiePreferences.showModal());
+cookiePreferences.addEventListener("close", () => cookieButton.focus());
