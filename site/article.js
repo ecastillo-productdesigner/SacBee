@@ -70,9 +70,11 @@ const articleBody = document.querySelector("#article-body");
 const articleEnding = document.querySelector("#article-ending");
 const articleStart = document.querySelector("#story-paragraph-1");
 
-for (const paragraph of [articleStart, document.querySelector("#story-paragraph-2")]) {
+const secondParagraph = document.querySelector("#story-paragraph-2").textContent;
+const teaserContinuation = document.querySelector("#story-paragraph-3").textContent.trim().split(/\s+/).slice(0, 16).join(" ");
+for (const text of [articleStart.textContent, `${secondParagraph} ${teaserContinuation}…`]) {
   const excerpt = document.createElement("p");
-  excerpt.textContent = paragraph.textContent;
+  excerpt.textContent = text;
   subscriptionTeaser.append(excerpt);
 }
 

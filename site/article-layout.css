@@ -176,40 +176,46 @@
 
 .subscription-teaser {
   margin-bottom: 20px;
-  mask-image: linear-gradient(to bottom, #000 48%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, #0002);
 }
 .subscription-offer {
+  --subscription-blue: #155dfc;
   margin-bottom: 20px;
-  border: 1px solid #101622;
-  color: #101622;
+  color: #0f172a;
   background: #fff;
   text-align: center;
-  font: 400 12px/18px var(--reference-sans);
+  font: 400 14px/20px var(--reference-sans);
 }
 .subscription-offer h2 {
   margin: 0;
   padding: 5px 8px;
   color: #fff;
-  background: #101622;
-  font: 400 14px/20px var(--reference-sans);
+  background: #0f172a;
+  font: 400 16px/22px var(--reference-sans);
   text-transform: uppercase;
 }
-.subscription-offer-content { padding: 28px 16px 26px; }
+.subscription-offer-content { padding: 28px 16px 34px; }
 .subscription-offer-content img {
   display: block;
   width: 160px;
   max-width: 100%;
   height: auto;
-  margin: 0 auto 14px;
+  margin: 0 auto 20px;
 }
-.subscription-price { font-size: 20px; line-height: 26px; }
-.subscription-offer .subscription-description { margin-top: 0; color: #111; }
-.subscription-cta {
-  width: min(100%, 228px);
-  margin-top: 15px;
+.subscription-price { font-size: clamp(25px, 5vw, 34px); line-height: 1.2; }
+.subscription-offer .subscription-description { margin-top: 4px; font-size: 18px; line-height: 27px; }
+.subscription-offer .article-cta.subscription-cta {
+  width: min(100%, 247px);
+  margin-top: 32px;
+  padding: 15px 12px;
+  border-radius: 7px;
+  background: var(--subscription-blue);
+  font-size: 18px;
+  line-height: 24px;
 }
-.subscription-account { margin-top: 10px; color: var(--reference-secondary); }
-.subscription-account a { color: inherit; font-weight: 700; text-decoration: underline; }
+.subscription-offer .subscription-cta:hover { background: #124cd0; }
+.subscription-account { margin-top: 26px; color: var(--reference-secondary); }
+.subscription-account a { color: var(--subscription-blue); font-weight: 700; text-decoration: underline; }
 
 .capture-video-break { padding-top: 46px; }
 .top-videos { width: min(100%, 550px); margin: 0 auto 46px; }
