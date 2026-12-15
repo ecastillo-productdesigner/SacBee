@@ -143,14 +143,8 @@
   margin: 0 auto 20px;
   background: #edf3ff;
 }
-.quick-take-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.quick-take-header span {
-  font: 650 12px/18px var(--reference-sans);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-.quick-take-header h2 { margin: 0; font: 700 20px/26px var(--reference-sans); }
-.quick-take-copy { margin-top: 17px; }
+.quick-take h2 { margin: 0; font: 700 20px/26px var(--reference-sans); }
+.quick-take .quick-take-copy { margin-top: 17px; }
 
 .subscription-offer {
   margin-bottom: 20px;
