@@ -153,20 +153,12 @@
 .capture-intro { padding-bottom: 20px; }
 .lead-copy { margin-top: 20px; }
 .quick-take {
-  width: min(100%, 700px);
   padding: 21px clamp(14px, 3vw, 22px) 16px;
   border-top: 3px solid #2660d1;
-  margin: 0 auto 20px;
+  margin-bottom: 20px;
   background: #edf3ff;
 }
-.quick-take-header {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-}
 .quick-take h2 { margin: 0; font: 700 20px/26px var(--reference-sans); }
-.quick-take-cta { margin-inline-start: auto; }
 .quick-take > .quick-take-cta:not([hidden]) {
   display: block;
   width: fit-content;
