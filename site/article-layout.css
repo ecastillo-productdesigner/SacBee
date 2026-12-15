@@ -156,14 +156,19 @@
   padding: 21px clamp(14px, 3vw, 22px) 16px;
   border-top: 3px solid #2660d1;
   margin-bottom: 20px;
-  background: #edf3ff;
+  background: #f5f7fa;
 }
 .quick-take h2 { margin: 0; font: 700 20px/26px var(--reference-sans); }
 .quick-take > .quick-take-cta:not([hidden]) {
   display: block;
   width: fit-content;
   margin: 17px auto 0;
+  padding: 9px 16px;
+  border: 1px solid var(--reference-ink);
+  border-radius: 3px;
+  background: #241f21;
 }
+.quick-take > .quick-take-cta:hover { background: #171416; }
 .quick-take .quick-take-copy { margin-top: 17px; }
 
 .subscription-teaser {
