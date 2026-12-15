@@ -122,7 +122,7 @@
   font-size: 16px;
   font-weight: 700;
 }
-.listen-player [hidden] { display: none; }
+.listen-player[hidden], .listen-player [hidden] { display: none; }
 .listen-player [role="status"], .stop-audio { color: var(--reference-secondary); font-size: 14px; }
 .article-text { font: 400 18px/29.88px var(--reference-serif); }
 .article-text p + p { margin-top: 20px; }
@@ -134,6 +134,22 @@
   letter-spacing: normal;
 }
 .article-text h2 + p { margin-top: 20px; }
+.article-text .article-cta:not([hidden]) {
+  display: inline-block;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 2px;
+  background: #245fe6;
+  color: #fff;
+  cursor: pointer;
+  font: 700 16px/21px var(--reference-sans);
+  text-align: center;
+  text-transform: uppercase;
+}
+.article-text .article-cta:hover {
+  background: #1e50c8;
+  text-decoration: none;
+}
 .capture-intro { padding-bottom: 20px; }
 .lead-copy { margin-top: 20px; }
 .quick-take {
@@ -143,7 +159,14 @@
   margin: 0 auto 20px;
   background: #edf3ff;
 }
+.quick-take-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
 .quick-take h2 { margin: 0; font: 700 20px/26px var(--reference-sans); }
+.quick-take-cta { margin-inline-start: auto; }
 .quick-take .quick-take-copy { margin-top: 17px; }
 
 .subscription-offer {
@@ -172,22 +195,9 @@
 }
 .subscription-price { font-size: 20px; line-height: 26px; }
 .subscription-offer .subscription-description { margin-top: 0; color: #111; }
-.subscription-offer .subscription-cta {
-  display: inline-block;
+.subscription-cta {
   width: min(100%, 228px);
   margin-top: 15px;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: 2px;
-  background: #245fe6;
-  color: #fff;
-  cursor: pointer;
-  font: 700 16px/21px var(--reference-sans);
-  text-transform: uppercase;
-}
-.subscription-offer .subscription-cta:hover {
-  background: #1e50c8;
-  text-decoration: none;
 }
 .subscription-account { margin-top: 10px; color: var(--reference-secondary); }
 .subscription-account a { color: inherit; font-weight: 700; text-decoration: underline; }

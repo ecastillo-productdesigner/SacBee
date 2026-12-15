@@ -59,9 +59,16 @@ dialog.addEventListener("close", () => shareButton.focus());
 
 const articleVersionMenu = document.querySelector("#article-version-menu");
 const leadPhoto = document.querySelector("#lead-photo");
+const listenPlayer = document.querySelector("#listen-player");
+const readFullArticle = document.querySelector("#read-full-article");
 
 articleVersionMenu.addEventListener("change", (event) => {
-  leadPhoto.hidden = event.target.value === "2";
+  const version = event.target.value;
+  const showReadLink = version === "3";
+  leadPhoto.hidden = version !== "1";
+  listenPlayer.hidden = showReadLink;
+  readFullArticle.hidden = !showReadLink;
+  if (showReadLink) listenPlayer.dispatchEvent(new Event("stop-listening"));
 });
 
 const subscriptionOffer = document.querySelector("#subscription-offer");
@@ -74,6 +81,7 @@ unlockButton.addEventListener("click", () => {
   articleBody.hidden = false;
   articleEnding.hidden = false;
   subscriptionOffer.hidden = true;
+  readFullArticle.href = "#story-paragraph-1";
   articleStart.focus({ preventScroll: true });
   articleStart.scrollIntoView({ block: "start" });
 }, { once: true });

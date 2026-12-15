@@ -56,9 +56,15 @@ if ("speechSynthesis" in window && narration.length) {
       label.textContent = "Resume article";
     }
   });
-  stop.addEventListener("click", () => {
+  function stopListening() {
+    if (!current) return;
     reset("Playback stopped.");
     speech.cancel();
+  }
+
+  player.addEventListener("stop-listening", stopListening);
+  stop.addEventListener("click", () => {
+    stopListening();
     toggle.focus();
   });
   window.addEventListener("pagehide", () => {
