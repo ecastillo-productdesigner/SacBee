@@ -61,10 +61,14 @@ const articleVersionMenu = document.querySelector("#article-version-menu");
 const leadPhoto = document.querySelector("#lead-photo");
 const listenPlayer = document.querySelector("#listen-player");
 const readFullArticle = document.querySelector("#read-full-article");
+const quickTake = document.querySelector("#quick-take");
+const quickTakeHeader = quickTake.querySelector(".quick-take-header");
 
 articleVersionMenu.addEventListener("change", (event) => {
   const version = event.target.value;
-  const showReadLink = version === "3";
+  const showReadLink = version === "3" || version === "4";
+  const readLinkContainer = version === "4" ? quickTake : quickTakeHeader;
+  readLinkContainer.append(readFullArticle);
   leadPhoto.hidden = version !== "1";
   listenPlayer.hidden = showReadLink;
   readFullArticle.hidden = !showReadLink;
