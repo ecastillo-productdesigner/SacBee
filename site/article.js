@@ -57,6 +57,13 @@ copyButton.addEventListener("click", async () => {
 
 dialog.addEventListener("close", () => shareButton.focus());
 
+const articleVersionMenu = document.querySelector("#article-version-menu");
+const leadPhoto = document.querySelector("#lead-photo");
+
+articleVersionMenu.addEventListener("change", (event) => {
+  leadPhoto.hidden = event.target.value === "2";
+});
+
 const subscriptionOffer = document.querySelector("#subscription-offer");
 const unlockButton = document.querySelector("#subscription-unlock");
 const articleBody = document.querySelector("#article-body");

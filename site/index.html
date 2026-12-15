@@ -560,6 +560,17 @@
     </div>
   </footer>
 
+  <button class="article-version-toggle" type="button" aria-label="Choose article version" popovertarget="article-version-menu">
+    <span aria-hidden="true">⚙︎</span>
+  </button>
+  <div class="article-version-menu" id="article-version-menu" popover>
+    <fieldset>
+      <legend class="visually-hidden">Article version</legend>
+      <label><input type="radio" name="article-version" value="1" checked> Version 1</label>
+      <label><input type="radio" name="article-version" value="2"> Version 2</label>
+    </fieldset>
+  </div>
+
   <dialog class="share-dialog" id="cookie-preferences" aria-labelledby="cookie-heading">
     <form method="dialog">
       <div class="dialog-heading">
