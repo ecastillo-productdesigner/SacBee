@@ -63,6 +63,18 @@ const listenPlayer = document.querySelector("#listen-player");
 const readFullArticle = document.querySelector("#read-full-article");
 const quickTake = document.querySelector("#quick-take");
 const quickTakeHeader = quickTake.querySelector(".quick-take-header");
+const subscriptionOffer = document.querySelector("#subscription-offer");
+const subscriptionTeaser = document.querySelector("#subscription-teaser");
+const unlockButton = document.querySelector("#subscription-unlock");
+const articleBody = document.querySelector("#article-body");
+const articleEnding = document.querySelector("#article-ending");
+const articleStart = document.querySelector("#story-paragraph-1");
+
+for (const paragraph of [articleStart, document.querySelector("#story-paragraph-2")]) {
+  const excerpt = document.createElement("p");
+  excerpt.textContent = paragraph.textContent;
+  subscriptionTeaser.append(excerpt);
+}
 
 articleVersionMenu.addEventListener("change", (event) => {
   const version = event.target.value;
@@ -72,14 +84,16 @@ articleVersionMenu.addEventListener("change", (event) => {
   leadPhoto.hidden = version !== "1";
   listenPlayer.hidden = showReadLink;
   readFullArticle.hidden = !showReadLink;
-  if (showReadLink) listenPlayer.dispatchEvent(new Event("stop-listening"));
+  if (showReadLink) {
+    listenPlayer.dispatchEvent(new Event("stop-listening"));
+  } else {
+    subscriptionTeaser.hidden = true;
+  }
 });
 
-const subscriptionOffer = document.querySelector("#subscription-offer");
-const unlockButton = document.querySelector("#subscription-unlock");
-const articleBody = document.querySelector("#article-body");
-const articleEnding = document.querySelector("#article-ending");
-const articleStart = document.querySelector("#story-paragraph-1");
+readFullArticle.addEventListener("click", () => {
+  if (!subscriptionOffer.hidden) subscriptionTeaser.hidden = false;
+});
 
 unlockButton.addEventListener("click", () => {
   articleBody.hidden = false;

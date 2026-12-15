@@ -170,10 +170,14 @@
 .quick-take > .quick-take-cta:not([hidden]) {
   display: block;
   width: fit-content;
-  margin-top: 17px;
+  margin: 17px auto 0;
 }
 .quick-take .quick-take-copy { margin-top: 17px; }
 
+.subscription-teaser {
+  margin-bottom: 20px;
+  mask-image: linear-gradient(to bottom, #000 48%, transparent);
+}
 .subscription-offer {
   margin-bottom: 20px;
   border: 1px solid #101622;
